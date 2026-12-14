@@ -255,7 +255,7 @@ fun HomeScreen() {
             ) {
                 IosGlassBottomBar(
                     backdrop = backdrop,
-                    current = tabNavigator.current,
+                    current = tabNavigator.current as? TopLevelRoute,
                     onSelect = selectTab,
                 )
             }
