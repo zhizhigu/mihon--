@@ -109,7 +109,6 @@ private val colorSchemes: Map<AppTheme, BaseColorScheme> = mapOf(
     AppTheme.YOTSUBA to YotsubaColorScheme,
 )
 
-
 private val IosDarkColorScheme = darkColorScheme(
     primary = Color(0xFFFF4D6D),
     onPrimary = Color.White,
