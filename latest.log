@@ -1,0 +1,400 @@
+> Task :source-local:bundleLibRuntimeToDirDebug
+> Task :core-metadata:bundleLibRuntimeToDirDebug
+> Task :data:bundleLibRuntimeToDirDebug
+> Task :domain:bundleLibRuntimeToDirDebug
+> Task :telemetry:bundleLibRuntimeToDirDebug
+> Task :source-api:bundleLibRuntimeToDirDebug
+> Task :i18n:bundleLibRuntimeToDirAndroidMain
+> Task :core:archive:bundleLibRuntimeToDirDebug
+> Task :core:metro:bundleLibRuntimeToDirDebug
+> Task :core:common:bundleLibRuntimeToDirDebug
+> Task :core-metadata:writeDebugAarMetadata
+> Task :data:writeDebugAarMetadata
+> Task :domain:writeDebugAarMetadata
+> Task :i18n:writeAndroidMainAarMetadata
+> Task :presentation-core:writeDebugAarMetadata
+> Task :presentation-widget:writeDebugAarMetadata
+> Task :source-api:writeDebugAarMetadata
+> Task :source-local:writeDebugAarMetadata
+> Task :telemetry:writeDebugAarMetadata
+> Task :core:archive:writeDebugAarMetadata
+> Task :core:common:writeDebugAarMetadata
+> Task :core:metro:writeDebugAarMetadata
+> Task :core:navigation:writeDebugAarMetadata
+> Task :icons:custom-material-symbols:writeDebugAarMetadata
+> Task :icons:simple-icons:writeDebugAarMetadata
+> Task :icons:material-symbols:writeDebugAarMetadata
+> Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :app:mapDebugSourceSetPaths
+> Task :app:compileDebugNavigationResources FROM-CACHE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :core-metadata:extractDeepLinksDebug FROM-CACHE
+> Task :core-metadata:processDebugManifest FROM-CACHE
+> Task :data:extractDeepLinksDebug FROM-CACHE
+> Task :data:processDebugManifest FROM-CACHE
+> Task :domain:extractDeepLinksDebug FROM-CACHE
+> Task :domain:processDebugManifest FROM-CACHE
+> Task :i18n:processAndroidMainManifest FROM-CACHE
+> Task :presentation-core:extractDeepLinksDebug FROM-CACHE
+> Task :presentation-core:processDebugManifest FROM-CACHE
+> Task :presentation-widget:extractDeepLinksDebug FROM-CACHE
+> Task :presentation-widget:processDebugManifest FROM-CACHE
+> Task :source-api:extractDeepLinksDebug FROM-CACHE
+> Task :source-api:processDebugManifest FROM-CACHE
+> Task :source-local:extractDeepLinksDebug FROM-CACHE
+> Task :source-local:processDebugManifest FROM-CACHE
+> Task :telemetry:extractDeepLinksDebug FROM-CACHE
+> Task :telemetry:processDebugManifest FROM-CACHE
+> Task :core:archive:extractDeepLinksDebug FROM-CACHE
+> Task :core:archive:processDebugManifest FROM-CACHE
+> Task :core:common:extractDeepLinksDebug FROM-CACHE
+> Task :core:common:processDebugManifest FROM-CACHE
+> Task :core:metro:extractDeepLinksDebug FROM-CACHE
+> Task :core:metro:processDebugManifest FROM-CACHE
+> Task :core:navigation:extractDeepLinksDebug FROM-CACHE
+> Task :core:navigation:processDebugManifest FROM-CACHE
+> Task :icons:custom-material-symbols:extractDeepLinksDebug FROM-CACHE
+> Task :icons:custom-material-symbols:processDebugManifest FROM-CACHE
+> Task :icons:material-symbols:extractDeepLinksDebug FROM-CACHE
+> Task :icons:material-symbols:processDebugManifest FROM-CACHE
+> Task :icons:simple-icons:extractDeepLinksDebug FROM-CACHE
+> Task :icons:simple-icons:processDebugManifest FROM-CACHE
+> Task :app:checkDebugAarMetadata
+> Task :core-metadata:mapDebugSourceSetPaths
+> Task :core-metadata:compileDebugLibraryResources FROM-CACHE
+> Task :data:mapDebugSourceSetPaths
+> Task :data:compileDebugLibraryResources FROM-CACHE
+> Task :domain:mapDebugSourceSetPaths
+> Task :domain:compileDebugLibraryResources FROM-CACHE
+> Task :i18n:mapAndroidMainSourceSetPaths
+> Task :i18n:compileAndroidMainLibraryResources FROM-CACHE
+> Task :presentation-core:mapDebugSourceSetPaths
+> Task :presentation-core:compileDebugLibraryResources FROM-CACHE
+> Task :presentation-widget:mapDebugSourceSetPaths
+> Task :presentation-widget:compileDebugLibraryResources FROM-CACHE
+> Task :source-api:mapDebugSourceSetPaths
+> Task :source-api:compileDebugLibraryResources FROM-CACHE
+> Task :source-local:mapDebugSourceSetPaths
+> Task :source-local:compileDebugLibraryResources FROM-CACHE
+> Task :telemetry:mapDebugSourceSetPaths
+> Task :telemetry:compileDebugLibraryResources FROM-CACHE
+> Task :core:archive:mapDebugSourceSetPaths
+> Task :core:archive:compileDebugLibraryResources FROM-CACHE
+> Task :core:common:mapDebugSourceSetPaths
+> Task :core:common:compileDebugLibraryResources FROM-CACHE
+> Task :core:metro:mapDebugSourceSetPaths
+> Task :core:metro:compileDebugLibraryResources FROM-CACHE
+> Task :core:navigation:mapDebugSourceSetPaths
+> Task :core:navigation:compileDebugLibraryResources FROM-CACHE
+> Task :icons:custom-material-symbols:mapDebugSourceSetPaths
+> Task :icons:custom-material-symbols:compileDebugLibraryResources FROM-CACHE
+> Task :icons:material-symbols:mapDebugSourceSetPaths
+> Task :icons:material-symbols:compileDebugLibraryResources FROM-CACHE
+> Task :icons:simple-icons:mapDebugSourceSetPaths
+> Task :icons:simple-icons:compileDebugLibraryResources FROM-CACHE
+> Task :app:mergeDebugJniLibFolders
+> Task :app:processDebugMainManifest FROM-CACHE
+> Task :core-metadata:mergeDebugJniLibFolders
+> Task :core-metadata:mergeDebugNativeLibs NO-SOURCE
+> Task :app:processDebugManifest FROM-CACHE
+> Task :app:processDebugManifestForPackage FROM-CACHE
+> Task :core-metadata:copyDebugJniLibsProjectOnly
+> Task :data:mergeDebugJniLibFolders
+> Task :data:mergeDebugNativeLibs NO-SOURCE
+> Task :data:copyDebugJniLibsProjectOnly
+> Task :domain:mergeDebugJniLibFolders
+> Task :domain:mergeDebugNativeLibs NO-SOURCE
+> Task :domain:copyDebugJniLibsProjectOnly
+> Task :i18n:mergeAndroidMainJniLibFolders
+> Task :i18n:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :i18n:copyAndroidMainJniLibsProjectOnly
+> Task :presentation-core:mergeDebugJniLibFolders
+> Task :presentation-core:mergeDebugNativeLibs NO-SOURCE
+> Task :presentation-core:copyDebugJniLibsProjectOnly
+> Task :presentation-widget:mergeDebugJniLibFolders
+> Task :presentation-widget:mergeDebugNativeLibs NO-SOURCE
+> Task :presentation-widget:copyDebugJniLibsProjectOnly
+> Task :source-api:mergeDebugJniLibFolders
+> Task :source-api:mergeDebugNativeLibs NO-SOURCE
+> Task :source-api:copyDebugJniLibsProjectOnly
+> Task :source-local:mergeDebugJniLibFolders
+> Task :source-local:mergeDebugNativeLibs NO-SOURCE
+> Task :source-local:copyDebugJniLibsProjectOnly
+> Task :telemetry:mergeDebugJniLibFolders
+> Task :telemetry:mergeDebugNativeLibs NO-SOURCE
+> Task :telemetry:copyDebugJniLibsProjectOnly
+> Task :core:archive:mergeDebugJniLibFolders
+> Task :core:archive:mergeDebugNativeLibs NO-SOURCE
+> Task :core:archive:copyDebugJniLibsProjectOnly
+> Task :core:common:mergeDebugJniLibFolders
+> Task :core:common:mergeDebugNativeLibs NO-SOURCE
+> Task :core:common:copyDebugJniLibsProjectOnly
+> Task :core:metro:mergeDebugJniLibFolders
+> Task :core:metro:mergeDebugNativeLibs NO-SOURCE
+> Task :core:metro:copyDebugJniLibsProjectOnly
+> Task :core:navigation:mergeDebugJniLibFolders
+> Task :core:navigation:mergeDebugNativeLibs NO-SOURCE
+> Task :core:navigation:copyDebugJniLibsProjectOnly
+> Task :app:processDebugResources FROM-CACHE
+> Task :icons:custom-material-symbols:mergeDebugJniLibFolders
+> Task :icons:material-symbols:mergeDebugJniLibFolders
+> Task :icons:material-symbols:mergeDebugNativeLibs NO-SOURCE
+> Task :icons:material-symbols:copyDebugJniLibsProjectOnly
+> Task :icons:simple-icons:mergeDebugJniLibFolders
+> Task :icons:custom-material-symbols:mergeDebugNativeLibs NO-SOURCE
+> Task :icons:simple-icons:mergeDebugNativeLibs NO-SOURCE
+> Task :icons:simple-icons:copyDebugJniLibsProjectOnly
+> Task :icons:custom-material-symbols:copyDebugJniLibsProjectOnly
+> Task :app:mergeExtDexDebug FROM-CACHE
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeDebugNativeLibs
+> Task :core-metadata:checkDebugAarMetadata
+> Task :core-metadata:stripDebugDebugSymbols NO-SOURCE
+> Task :core-metadata:copyDebugJniLibsProjectAndLocalJars
+> Task :core-metadata:extractDebugAnnotations FROM-CACHE
+> Task :core-metadata:extractDeepLinksForAarDebug FROM-CACHE
+> Task :core-metadata:mergeDebugGeneratedProguardFiles
+> Task :core-metadata:mergeDebugConsumerProguardFiles
+> Task :core-metadata:prepareDebugArtProfile
+> Task :app:validateSigningDebug
+> Task :core-metadata:prepareLintJarForPublish
+> Task :core-metadata:mergeDebugJavaResource
+> Task :core-metadata:syncDebugLibJars FROM-CACHE
+> Task :core-metadata:bundleDebugAar
+> Task :core-metadata:assembleDebug
+> Task :data:stripDebugDebugSymbols NO-SOURCE
+> Task :app:stripDebugDebugSymbols
+> Task :data:copyDebugJniLibsProjectAndLocalJars
+> Task :data:extractDeepLinksForAarDebug FROM-CACHE
+> Task :data:mergeDebugGeneratedProguardFiles
+> Task :data:mergeDebugConsumerProguardFiles
+> Task :data:prepareDebugArtProfile
+> Task :data:checkDebugAarMetadata
+> Task :data:prepareLintJarForPublish
+> Task :data:mergeDebugJavaResource
+> Task :data:extractDebugAnnotations FROM-CACHE
+> Task :domain:stripDebugDebugSymbols NO-SOURCE
+> Task :domain:copyDebugJniLibsProjectAndLocalJars
+> Task :domain:checkDebugAarMetadata
+> Task :data:syncDebugLibJars FROM-CACHE
+> Task :domain:extractDeepLinksForAarDebug FROM-CACHE
+> Task :domain:extractDebugAnnotations FROM-CACHE
+> Task :domain:prepareDebugArtProfile
+> Task :domain:mergeDebugGeneratedProguardFiles
+> Task :domain:mergeDebugConsumerProguardFiles
+> Task :domain:prepareLintJarForPublish
+> Task :domain:mergeDebugJavaResource
+> Task :data:bundleDebugAar
+> Task :data:assembleDebug
+> Task :presentation-core:stripDebugDebugSymbols NO-SOURCE
+> Task :presentation-core:copyDebugJniLibsProjectAndLocalJars
+> Task :domain:syncDebugLibJars FROM-CACHE
+> Task :presentation-core:checkDebugAarMetadata
+> Task :presentation-core:extractDeepLinksForAarDebug FROM-CACHE
+> Task :presentation-core:prepareDebugArtProfile
+> Task :presentation-core:prepareLintJarForPublish
+> Task :presentation-core:extractDebugAnnotations
+> Task :presentation-widget:stripDebugDebugSymbols NO-SOURCE
+> Task :domain:bundleDebugAar
+> Task :domain:assembleDebug
+> Task :presentation-widget:extractDeepLinksForAarDebug FROM-CACHE
+> Task :presentation-widget:prepareDebugArtProfile
+> Task :presentation-widget:copyDebugJniLibsProjectAndLocalJars
+> Task :presentation-widget:prepareLintJarForPublish
+> Task :source-api:stripDebugDebugSymbols NO-SOURCE
+> Task :source-api:copyDebugJniLibsProjectAndLocalJars
+> Task :presentation-widget:checkDebugAarMetadata
+> Task :source-api:extractDebugAnnotations FROM-CACHE
+> Task :source-api:extractDeepLinksForAarDebug FROM-CACHE
+> Task :source-api:checkDebugAarMetadata
+> Task :source-api:mergeDebugGeneratedProguardFiles
+> Task :source-api:prepareDebugArtProfile
+> Task :source-api:prepareLintJarForPublish
+> Task :source-api:mergeDebugJavaResource
+> Task :source-api:syncDebugLibJars FROM-CACHE
+> Task :source-local:checkDebugAarMetadata
+> Task :source-api:mergeDebugConsumerProguardFiles
+> Task :source-local:stripDebugDebugSymbols NO-SOURCE
+> Task :source-local:copyDebugJniLibsProjectAndLocalJars
+> Task :source-local:extractDeepLinksForAarDebug FROM-CACHE
+> Task :source-local:mergeDebugGeneratedProguardFiles
+> Task :source-api:bundleDebugAar
+> Task :source-api:assembleDebug
+> Task :source-local:mergeDebugConsumerProguardFiles
+> Task :source-local:prepareDebugArtProfile
+> Task :source-local:prepareLintJarForPublish
+> Task :source-local:extractDebugAnnotations FROM-CACHE
+> Task :telemetry:stripDebugDebugSymbols NO-SOURCE
+> Task :telemetry:copyDebugJniLibsProjectAndLocalJars
+> Task :source-local:mergeDebugJavaResource
+> Task :source-local:syncDebugLibJars FROM-CACHE
+> Task :telemetry:extractDebugAnnotations FROM-CACHE
+> Task :telemetry:extractDeepLinksForAarDebug FROM-CACHE
+> Task :telemetry:checkDebugAarMetadata
+> Task :telemetry:mergeDebugGeneratedProguardFiles
+> Task :telemetry:prepareDebugArtProfile
+> Task :telemetry:mergeDebugConsumerProguardFiles
+> Task :telemetry:prepareLintJarForPublish
+> Task :source-local:bundleDebugAar
+> Task :source-local:assembleDebug
+> Task :core:archive:stripDebugDebugSymbols NO-SOURCE
+> Task :core:archive:checkDebugAarMetadata
+> Task :core:archive:copyDebugJniLibsProjectAndLocalJars
+> Task :telemetry:mergeDebugJavaResource
+> Task :core:archive:extractDebugAnnotations FROM-CACHE
+> Task :telemetry:syncDebugLibJars FROM-CACHE
+> Task :core:archive:extractDeepLinksForAarDebug FROM-CACHE
+> Task :core:archive:mergeDebugGeneratedProguardFiles
+> Task :core:archive:prepareDebugArtProfile
+> Task :core:archive:mergeDebugConsumerProguardFiles
+> Task :telemetry:bundleDebugAar
+> Task :telemetry:assembleDebug
+> Task :core:archive:prepareLintJarForPublish
+> Task :core:common:stripDebugDebugSymbols NO-SOURCE
+> Task :core:archive:mergeDebugJavaResource
+> Task :core:archive:syncDebugLibJars FROM-CACHE
+> Task :core:common:copyDebugJniLibsProjectAndLocalJars
+> Task :core:common:checkDebugAarMetadata
+> Task :core:common:extractDeepLinksForAarDebug FROM-CACHE
+> Task :core:common:mergeDebugGeneratedProguardFiles
+> Task :core:archive:bundleDebugAar
+> Task :core:archive:assembleDebug
+> Task :core:common:mergeDebugConsumerProguardFiles
+> Task :core:common:prepareDebugArtProfile
+> Task :core:common:extractDebugAnnotations FROM-CACHE
+> Task :core:common:prepareLintJarForPublish
+> Task :core:metro:stripDebugDebugSymbols NO-SOURCE
+> Task :core:metro:checkDebugAarMetadata
+> Task :core:metro:copyDebugJniLibsProjectAndLocalJars
+> Task :core:common:mergeDebugJavaResource
+> Task :core:metro:extractDeepLinksForAarDebug FROM-CACHE
+> Task :core:metro:extractDebugAnnotations FROM-CACHE
+> Task :core:metro:mergeDebugGeneratedProguardFiles
+> Task :core:metro:prepareDebugArtProfile
+> Task :core:metro:mergeDebugConsumerProguardFiles
+> Task :core:metro:prepareLintJarForPublish
+> Task :core:common:syncDebugLibJars FROM-CACHE
+> Task :core:metro:mergeDebugJavaResource
+> Task :core:metro:syncDebugLibJars FROM-CACHE
+> Task :core:metro:bundleDebugAar
+> Task :core:metro:assembleDebug
+> Task :core:navigation:stripDebugDebugSymbols NO-SOURCE
+> Task :core:navigation:checkDebugAarMetadata
+> Task :core:navigation:copyDebugJniLibsProjectAndLocalJars
+> Task :core:navigation:prepareDebugArtProfile
+> Task :core:navigation:extractDeepLinksForAarDebug FROM-CACHE
+> Task :core:navigation:prepareLintJarForPublish
+> Task :icons:custom-material-symbols:stripDebugDebugSymbols NO-SOURCE
+> Task :core:common:bundleDebugAar
+> Task :core:common:assembleDebug
+> Task :icons:custom-material-symbols:copyDebugJniLibsProjectAndLocalJars
+> Task :icons:custom-material-symbols:extractDeepLinksForAarDebug FROM-CACHE
+> Task :icons:custom-material-symbols:extractDebugAnnotations FROM-CACHE
+> Task :icons:custom-material-symbols:mergeDebugGeneratedProguardFiles
+> Task :icons:custom-material-symbols:prepareDebugArtProfile
+> Task :icons:custom-material-symbols:mergeDebugConsumerProguardFiles
+> Task :icons:custom-material-symbols:prepareLintJarForPublish
+> Task :icons:custom-material-symbols:checkDebugAarMetadata
+> Task :icons:material-symbols:stripDebugDebugSymbols NO-SOURCE
+> Task :icons:material-symbols:copyDebugJniLibsProjectAndLocalJars
+> Task :icons:custom-material-symbols:mergeDebugJavaResource
+> Task :icons:custom-material-symbols:syncDebugLibJars FROM-CACHE
+> Task :icons:material-symbols:checkDebugAarMetadata
+> Task :icons:material-symbols:extractDeepLinksForAarDebug FROM-CACHE
+> Task :icons:material-symbols:extractDebugAnnotations FROM-CACHE
+> Task :icons:material-symbols:prepareDebugArtProfile
+> Task :icons:material-symbols:mergeDebugGeneratedProguardFiles
+> Task :icons:material-symbols:prepareLintJarForPublish
+> Task :icons:custom-material-symbols:bundleDebugAar
+> Task :icons:material-symbols:mergeDebugConsumerProguardFiles
+> Task :icons:custom-material-symbols:assembleDebug
+> Task :icons:material-symbols:mergeDebugJavaResource
+> Task :icons:simple-icons:stripDebugDebugSymbols NO-SOURCE
+> Task :icons:simple-icons:checkDebugAarMetadata
+> Task :icons:simple-icons:copyDebugJniLibsProjectAndLocalJars
+> Task :icons:simple-icons:extractDeepLinksForAarDebug FROM-CACHE
+> Task :icons:simple-icons:mergeDebugGeneratedProguardFiles
+> Task :icons:simple-icons:extractDebugAnnotations FROM-CACHE
+> Task :icons:material-symbols:syncDebugLibJars FROM-CACHE
+> Task :icons:simple-icons:mergeDebugConsumerProguardFiles
+> Task :icons:simple-icons:prepareDebugArtProfile
+> Task :icons:simple-icons:mergeDebugJavaResource
+> Task :icons:simple-icons:prepareLintJarForPublish
+> Task :icons:simple-icons:syncDebugLibJars FROM-CACHE
+> Task :icons:simple-icons:bundleDebugAar
+> Task :icons:simple-icons:assembleDebug
+> Task :icons:material-symbols:bundleDebugAar
+> Task :icons:material-symbols:assembleDebug
+
+> Task :presentation-core:compileDebugKotlin
+w: file:///home/runner/work/mihon--/mihon--/presentation-core/src/main/java/tachiyomi/presentation/core/components/AdaptiveSheet.kt:96:26 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+
+> Task :presentation-core:compileDebugJavaWithJavac NO-SOURCE
+> Task :presentation-core:compressDebugJavaRes FROM-CACHE
+> Task :presentation-core:mergeDebugGeneratedProguardFiles
+> Task :presentation-core:mergeDebugConsumerProguardFiles
+> Task :presentation-core:mergeDebugJavaResource
+> Task :presentation-core:bundleLibCompileToJarDebug
+> Task :presentation-core:bundleLibRuntimeToDirDebug
+> Task :presentation-core:syncDebugLibJars FROM-CACHE
+> Task :presentation-core:bundleDebugAar
+> Task :presentation-core:assembleDebug
+> Task :presentation-widget:extractDebugAnnotations FROM-CACHE
+> Task :presentation-widget:compileDebugKotlin FROM-CACHE
+> Task :presentation-widget:compileDebugJavaWithJavac NO-SOURCE
+> Task :presentation-widget:compressDebugJavaRes FROM-CACHE
+> Task :core:navigation:extractDebugAnnotations FROM-CACHE
+> Task :presentation-widget:bundleLibCompileToJarDebug
+> Task :core:navigation:compileDebugKotlin FROM-CACHE
+> Task :core:navigation:compileDebugJavaWithJavac NO-SOURCE
+> Task :presentation-widget:mergeDebugGeneratedProguardFiles
+> Task :presentation-widget:mergeDebugJavaResource
+> Task :presentation-widget:bundleLibRuntimeToDirDebug
+> Task :core:navigation:compressDebugJavaRes FROM-CACHE
+> Task :presentation-widget:mergeDebugConsumerProguardFiles
+> Task :core:navigation:bundleLibCompileToJarDebug
+> Task :presentation-widget:syncDebugLibJars FROM-CACHE
+> Task :core:navigation:bundleLibRuntimeToDirDebug
+> Task :core:navigation:mergeDebugGeneratedProguardFiles
+> Task :core:navigation:mergeDebugConsumerProguardFiles
+> Task :presentation-widget:bundleDebugAar
+> Task :presentation-widget:assembleDebug
+> Task :core:navigation:mergeDebugJavaResource
+> Task :app:mergeLibDexDebug FROM-CACHE
+> Task :core:navigation:syncDebugLibJars FROM-CACHE
+> Task :core:navigation:bundleDebugAar
+> Task :core:navigation:assembleDebug
+
+> Task :app:compileDebugKotlin FAILED
+e: file:///home/runner/work/mihon--/mihon--/app/src/main/java/eu/kanade/tachiyomi/ui/home/HomeScreen.kt:258:31 Argument type mismatch: actual type is 'NavKey', but 'TopLevelRoute?' was expected.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797244671432.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/mihon--/mihon--/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: ARGUMENT_TYPE_MISMATCH
+       Kotlin compiler error
+         Argument type mismatch: actual type is 'NavKey', but 'TopLevelRoute?' was expected.
+         Location: /home/runner/work/mihon--/mihon--/app/src/main/java/eu/kanade/tachiyomi/ui/home/HomeScreen.kt:258
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 1m 1s
+510 actionable tasks: 256 executed, 254 from cache
+Configuration cache entry stored.
