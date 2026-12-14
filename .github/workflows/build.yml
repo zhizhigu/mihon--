@@ -78,7 +78,9 @@ jobs:
 
   debug-apk:
     name: Build Debug APK
-    if: github.event_name == 'workflow_dispatch'
+    # Also runs on push so a code push alone starts a debug build; the repo
+    # owner does not have to trigger it by hand every time.
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: 'ubuntu-26.04'
     permissions:
       contents: write
