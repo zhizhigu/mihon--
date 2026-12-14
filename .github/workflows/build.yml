@@ -80,6 +80,8 @@ jobs:
     name: Build Debug APK
     if: github.event_name == 'workflow_dispatch'
     runs-on: 'ubuntu-26.04'
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
@@ -98,7 +100,29 @@ jobs:
         # Telemetry stays off in forks: google-services.json has no client for
         # the debug applicationId (app.mihon.dev), so processDebugGoogleServices
         # fails with it on.
-        run: ./gradlew assembleDebug -Pdist=ci -Pinclude-telemetry=false
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug -Pdist=ci -Pinclude-telemetry=false 2>&1 | tee build.log
+
+      - name: Publish failure log
+        # Run logs are only readable by the repo owner, so on failure the log
+        # tail is pushed to the build-logs branch where it can be read back
+        # over plain git without anyone logging in.
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -E '^e: |FAILURE|What went wrong' -A 3 build.log | head -n 100 |
+            while IFS= read -r line; do echo "::error::$line"; done || true
+          mkdir -p /tmp/build-logs
+          tail -n 400 build.log > /tmp/build-logs/latest.log
+          cd /tmp/build-logs
+          git init -q -b build-logs
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add latest.log
+          git commit -qm "Build log for ${{ github.sha }}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" build-logs
 
       - name: Upload debug APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
