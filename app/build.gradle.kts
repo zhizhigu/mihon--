@@ -232,6 +232,10 @@ dependencies {
     implementation(libs.androidx.compose.uiUtil)
     implementation(libs.androidx.navigationEvent)
 
+    // COUI-Kit (ColorOS-style glass components); coui-material3 pulls in the core coui module
+    implementation(libs.coui.material3)
+    implementation(libs.coui.icons)
+
     implementation(libs.androidx.interpolator)
 
     implementation(libs.androidx.paging.runtime)

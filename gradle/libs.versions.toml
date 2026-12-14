@@ -32,6 +32,7 @@ apollo = "5.2.0"
 apollo-adapters = "0.8.0"
 archive = "1.1.7"
 coil = "3.6.3"
+coui = "17.0.1"
 composeGrid = "2.9.0"
 composeMaterialMotion = "2.0.1"
 composeRichEditor = "1.2.1"
@@ -129,6 +130,8 @@ apollo = { module = "com.apollographql.apollo:apollo-runtime", version.ref = "ap
 apollo-adapters = { module = "com.apollographql.adapters:apollo-adapters-core", version.ref = "apollo-adapters" }
 archive = { module = "me.zhanghai.android.libarchive:library", version.ref = "archive" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+coui-icons = { module = "io.github.itoseo:coui-icons", version.ref = "coui" }
+coui-material3 = { module = "io.github.itoseo:coui-material3", version.ref = "coui" }
 coil-core = { module = "io.coil-kt.coil3:coil", version.ref = "coil" }
 coil-gif = { module = "io.coil-kt.coil3:coil-gif", version.ref = "coil" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }

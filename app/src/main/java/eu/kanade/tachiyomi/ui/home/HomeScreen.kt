@@ -1,13 +1,19 @@
 package eu.kanade.tachiyomi.ui.home
 
+import android.os.Build
 import androidx.compose.animation.graphics.res.animatedVectorResource
 import androidx.compose.animation.graphics.res.rememberAnimatedVectorPainter
 import androidx.compose.animation.graphics.vector.AnimatedImageVector
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar as MaterialNavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItem
@@ -18,9 +24,12 @@ import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
@@ -34,6 +43,10 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.result.LocalResultEventBus
 import androidx.navigation3.runtime.result.ResultEffect
+import com.itos.coui.icons.CouiIcons
+import com.itos.coui.layout.Scaffold as CouiScaffold
+import com.itos.coui.navigation.CouiNavigationItem
+import com.itos.coui.navigation.NavigationBar as CouiNavigationBar
 import eu.kanade.presentation.util.rememberAnimatedVectorPainter
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.browse.BrowseShowExtensionsEvent
@@ -70,6 +83,18 @@ sealed interface TopLevelRoute : NavKey {
 
     @Composable
     fun options(isSelected: Boolean): TabOptions
+
+    @Serializable
+    data object Home : TopLevelRoute {
+        @Composable
+        override fun options(isSelected: Boolean): TabOptions {
+            val image = AnimatedImageVector.animatedVectorResource(R.drawable.animated_browse_enter)
+            return TabOptions(
+                title = "首页",
+                icon = rememberAnimatedVectorPainter(image, isSelected),
+            )
+        }
+    }
 
     @Serializable
     data object Library : TopLevelRoute {
@@ -136,7 +161,8 @@ sealed interface TopLevelRoute : NavKey {
 
 @Composable
 fun HomeScreen() {
-    val tabNavigator = rememberNavigator(TopLevelRoute.Library)
+    val tabNavigator = rememberNavigator(TopLevelRoute.Home)
+    var bottomNavVisible by rememberSaveable { mutableStateOf(true) }
     val navigator = LocalNavigator.current
     val resultEventBus = LocalResultEventBus.current
     val tabletUi = isTabletUi()
@@ -151,6 +177,7 @@ fun HomeScreen() {
     }
 
     ResultEffect<ShowBottomNavEvent> {
+        bottomNavVisible = it.visible
         if (tabletUi || it.visible) {
             navigationSuiteState.show()
         } else {
@@ -158,54 +185,71 @@ fun HomeScreen() {
         }
     }
 
-    NavigationSuiteScaffold(
-        navigationSuiteType = navigationSuiteType,
-        state = navigationSuiteState,
-        navigationSuiteColors = NavigationSuiteDefaults.colors(
-            navigationRailContainerColor = MaterialTheme.colorScheme
-                .surfaceColorAtElevation(3.dp),
-        ),
-        navigationItemVerticalArrangement = Arrangement.Center,
-        navigationItems = {
-            TABS.fastForEach { NavigationSuiteItem(it, tabNavigator, navigationSuiteType) }
-        },
-    ) {
-        val tabStateHolder = rememberSaveableStateHolder()
-        NavigatorDisplay(
-            navigator = tabNavigator,
-            entryDecorators = listOf(
-                remember(tabStateHolder) {
-                    NavEntryDecorator { entry ->
-                        tabStateHolder.SaveableStateProvider(entry.contentKey) { entry.Content() }
-                    }
-                },
-                rememberPredictiveBackNavEntryDecorator(tabNavigator),
+    val selectTab: (TopLevelRoute) -> Unit = { tab ->
+        if (tabNavigator.current != tab) {
+            tabNavigator.replaceAll(tab)
+        } else {
+            resultEventBus.sendResult(resultKey = tab.reselectEventKey, result = Unit)
+        }
+    }
+
+    if (tabletUi) {
+        NavigationSuiteScaffold(
+            navigationSuiteType = navigationSuiteType,
+            state = navigationSuiteState,
+            navigationSuiteColors = NavigationSuiteDefaults.colors(
+                navigationRailContainerColor = MaterialTheme.colorScheme
+                    .surfaceColorAtElevation(3.dp),
             ),
-            transitionSpec = { spec },
-            popTransitionSpec = { spec },
-            predictivePopTransitionSpec = { predictiveBackPop() },
-            entryProvider = entryProvider {
-                entry<TopLevelRoute.Library> {
-                    LibraryTab()
-                }
-
-                entry<TopLevelRoute.Updates> {
-                    UpdatesTab()
-                }
-
-                entry<TopLevelRoute.History> {
-                    HistoryTab()
-                }
-
-                entry<TopLevelRoute.Browse> {
-                    BrowseTab()
-                }
-
-                entry<TopLevelRoute.More> {
-                    MoreTab()
+            navigationItemVerticalArrangement = Arrangement.Center,
+            navigationItems = {
+                TABS.fastForEach { NavigationSuiteItem(it, tabNavigator, navigationSuiteType) }
+            },
+        ) {
+            TabContent(tabNavigator)
+        }
+    } else {
+        // Phone: COUI floating glass navigation bar over full-bleed content.
+        CouiScaffold(
+            containerColor = MaterialTheme.colorScheme.background,
+            bottomBar = {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    CouiNavigationBar(
+                        items = TABS.map { tab -> tab.couiNavigationItem() },
+                        selectedIndex = TABS.indexOfFirst { it == tabNavigator.current }.coerceAtLeast(0),
+                        visible = bottomNavVisible,
+                        onSelection = { index -> selectTab(TABS[index]) },
+                    )
+                } else if (bottomNavVisible) {
+                    MaterialNavigationBar {
+                        TABS.forEach { tab ->
+                            val options = tab.options(tabNavigator.current == tab)
+                            NavigationBarItem(
+                                selected = tabNavigator.current == tab,
+                                onClick = { selectTab(tab) },
+                                icon = {
+                                    Icon(
+                                        painter = options.icon,
+                                        contentDescription = options.title,
+                                    )
+                                },
+                                label = { Text(text = options.title) },
+                            )
+                        }
+                    }
                 }
             },
-        )
+        ) { padding ->
+            val isHome = tabNavigator.current == TopLevelRoute.Home
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    // Home scrolls under the floating bar; other tabs keep clear of it.
+                    .padding(bottom = if (isHome) 0.dp else padding.calculateBottomPadding()),
+            ) {
+                TabContent(tabNavigator)
+            }
+        }
     }
 
     ResultEffect<TabEvent> {
@@ -214,6 +258,7 @@ fun HomeScreen() {
                 if (it.query != null) resultEventBus.sendResult(LibrarySearchEvent(it.query))
                 TopLevelRoute.Library
             }
+            TabEvent.Home -> TopLevelRoute.Home
             TabEvent.Updates -> TopLevelRoute.Updates
             TabEvent.History -> TopLevelRoute.History
             is TabEvent.Browse -> {
@@ -230,6 +275,87 @@ fun HomeScreen() {
         if (it is TabEvent.More && it.toDownloads) {
             navigator.push(DownloadQueueRoute)
         }
+    }
+}
+
+@Composable
+private fun TabContent(tabNavigator: Navigator) {
+    val tabStateHolder = rememberSaveableStateHolder()
+    NavigatorDisplay(
+        navigator = tabNavigator,
+        entryDecorators = listOf(
+            remember(tabStateHolder) {
+                NavEntryDecorator { entry ->
+                    tabStateHolder.SaveableStateProvider(entry.contentKey) { entry.Content() }
+                }
+            },
+            rememberPredictiveBackNavEntryDecorator(tabNavigator),
+        ),
+        transitionSpec = { spec },
+        popTransitionSpec = { spec },
+        predictivePopTransitionSpec = { predictiveBackPop() },
+        entryProvider = entryProvider {
+            entry<TopLevelRoute.Home> {
+                CouiHomeTab()
+            }
+
+            entry<TopLevelRoute.Library> {
+                LibraryTab()
+            }
+
+            entry<TopLevelRoute.Updates> {
+                UpdatesTab()
+            }
+
+            entry<TopLevelRoute.History> {
+                HistoryTab()
+            }
+
+            entry<TopLevelRoute.Browse> {
+                BrowseTab()
+            }
+
+            entry<TopLevelRoute.More> {
+                MoreTab()
+            }
+        },
+    )
+}
+
+@Composable
+private fun TopLevelRoute.couiNavigationItem(): CouiNavigationItem {
+    val title = options(isSelected = false).title
+    return when (this) {
+        TopLevelRoute.Home -> CouiNavigationItem(
+            title = title,
+            icon = CouiIcons.Outlined.Album,
+            selectedIcon = CouiIcons.Filled.Album,
+        )
+        TopLevelRoute.Library -> CouiNavigationItem(
+            title = title,
+            icon = CouiIcons.Filled.BookOpen,
+            selectedIcon = CouiIcons.Filled.BookOpen,
+        )
+        TopLevelRoute.Updates -> CouiNavigationItem(
+            title = title,
+            icon = CouiIcons.Filled.Bell,
+            selectedIcon = CouiIcons.Filled.Bell,
+        )
+        TopLevelRoute.History -> CouiNavigationItem(
+            title = title,
+            icon = CouiIcons.Outlined.Favorite,
+            selectedIcon = CouiIcons.Filled.Favorite,
+        )
+        TopLevelRoute.Browse -> CouiNavigationItem(
+            title = title,
+            icon = CouiIcons.Outlined.Search,
+            selectedIcon = CouiIcons.Filled.Grid,
+        )
+        TopLevelRoute.More -> CouiNavigationItem(
+            title = title,
+            icon = CouiIcons.Outlined.More,
+            selectedIcon = CouiIcons.Filled.More,
+        )
     }
 }
 
@@ -327,6 +453,7 @@ private fun tabBadge(tab: TopLevelRoute): (@Composable () -> Unit)? {
 }
 
 sealed interface TabEvent {
+    data object Home : TabEvent
     data class Library(val mangaIdToOpen: Long? = null, val query: String? = null) : TabEvent
     data object Updates : TabEvent
     data object History : TabEvent
@@ -350,6 +477,7 @@ private val spec = materialFadeThroughIn(
 ) togetherWith materialFadeThroughOut(durationMillis = TabFadeDuration)
 
 private val TABS: List<TopLevelRoute> = listOf(
+    TopLevelRoute.Home,
     TopLevelRoute.Library,
     TopLevelRoute.Updates,
     TopLevelRoute.History,
