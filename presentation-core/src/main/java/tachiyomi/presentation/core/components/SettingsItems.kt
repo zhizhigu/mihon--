@@ -12,9 +12,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Checkbox
@@ -47,8 +49,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.icerock.moko.resources.StringResource
 import kotlinx.coroutines.flow.drop
 import mihon.icons.materialsymbols.MaterialSymbols
@@ -64,13 +68,12 @@ import tachiyomi.presentation.core.components.material.DISABLED_ALPHA
 import tachiyomi.presentation.core.components.material.Slider
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
-import tachiyomi.presentation.core.theme.header
 import tachiyomi.presentation.core.util.collectAsState
 import tachiyomi.presentation.core.util.secondaryItemAlpha
 
 object SettingsItemsPaddings {
-    val Horizontal = 24.dp
-    val Vertical = 10.dp
+    val Horizontal = 20.dp
+    val Vertical = 12.dp
 }
 
 @Composable
@@ -82,12 +85,19 @@ fun HeadingItem(labelRes: StringResource) {
 fun HeadingItem(text: String) {
     Text(
         text = text,
-        style = MaterialTheme.typography.header,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.bodySmall.copy(
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.4.sp,
+        ),
         modifier = Modifier
             .fillMaxWidth()
             .padding(
-                horizontal = SettingsItemsPaddings.Horizontal,
-                vertical = SettingsItemsPaddings.Vertical,
+                start = SettingsItemsPaddings.Horizontal,
+                end = SettingsItemsPaddings.Horizontal,
+                top = 20.dp,
+                bottom = 6.dp,
             ),
     )
 }
@@ -301,6 +311,7 @@ fun SelectItem(
                 )
             },
             colors = ExposedDropdownMenuDefaults.textFieldColors(),
+            shape = RoundedCornerShape(14.dp),
         )
 
         ExposedDropdownMenu(
@@ -331,6 +342,7 @@ fun TriStateItem(
 ) {
     Row(
         modifier = Modifier
+            .sizeIn(minHeight = 52.dp)
             .clickable(
                 enabled = enabled && onClick != null,
                 onClick = {
@@ -347,7 +359,7 @@ fun TriStateItem(
                 vertical = SettingsItemsPaddings.Vertical,
             ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.padding.large),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         val stateAlpha = if (enabled && onClick != null) 1f else DISABLED_ALPHA
 
@@ -370,7 +382,7 @@ fun TriStateItem(
         Text(
             text = label,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = stateAlpha),
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp),
         )
     }
 }
@@ -391,6 +403,7 @@ fun TextItem(label: String, initialValue: String, onChange: (String) -> Unit) {
         label = { Text(text = label) },
         state = state,
         lineLimits = TextFieldLineLimits.SingleLine,
+        shape = RoundedCornerShape(14.dp),
     )
 }
 
@@ -437,6 +450,7 @@ private fun BaseSettingsItem(
 ) {
     Row(
         modifier = Modifier
+            .sizeIn(minHeight = 52.dp)
             .clickable(onClick = onClick)
             .fillMaxWidth()
             .padding(
@@ -444,12 +458,12 @@ private fun BaseSettingsItem(
                 vertical = SettingsItemsPaddings.Vertical,
             ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(24.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         widget(this)
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp),
         )
     }
 }

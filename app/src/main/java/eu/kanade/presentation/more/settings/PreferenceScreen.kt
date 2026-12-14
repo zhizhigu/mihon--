@@ -1,9 +1,12 @@
 package eu.kanade.presentation.more.settings
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
@@ -15,6 +18,8 @@ import eu.kanade.presentation.more.settings.screen.SearchableSettings
 import eu.kanade.presentation.more.settings.widget.PreferenceGroupHeader
 import kotlinx.coroutines.delay
 import tachiyomi.presentation.core.components.ScrollbarLazyColumn
+import tachiyomi.presentation.core.components.iosGroupedItem
+import tachiyomi.presentation.core.util.plus
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -44,7 +49,7 @@ fun PreferenceScreen(
     ScrollbarLazyColumn(
         modifier = modifier,
         state = state,
-        contentPadding = contentPadding,
+        contentPadding = contentPadding + PaddingValues(bottom = 24.dp),
     ) {
         items.fastForEachIndexed { i, preference ->
             when (preference) {
@@ -60,25 +65,47 @@ fun PreferenceScreen(
                             )
                         }
                     }
+                    val visibleItems = preference.preferenceItems.filter { it.visible }
                     items(preference.preferenceItems) { item ->
-                        PreferenceItem(
-                            item = item,
-                            highlightKey = highlightKey,
-                        )
+                        val visibleIndex = visibleItems.indexOf(item)
+                        Box(
+                            modifier = if (visibleIndex >= 0) {
+                                Modifier
+                                    .fillMaxWidth()
+                                    .iosGroupedItem(
+                                        isFirst = visibleIndex == 0,
+                                        isLast = visibleIndex == visibleItems.lastIndex,
+                                    )
+                            } else {
+                                Modifier
+                            },
+                        ) {
+                            PreferenceItem(
+                                item = item,
+                                highlightKey = highlightKey,
+                            )
+                        }
                     }
                     item {
                         if (i < items.lastIndex) {
-                            Spacer(modifier = Modifier.height(12.dp))
+                            Spacer(modifier = Modifier.height(4.dp))
                         }
                     }
                 }
 
                 // Create Preference Item
                 is Preference.PreferenceItem<*, *> -> item {
-                    PreferenceItem(
-                        item = preference,
-                        highlightKey = highlightKey,
-                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 4.dp)
+                            .iosGroupedItem(isFirst = true, isLast = true),
+                    ) {
+                        PreferenceItem(
+                            item = preference,
+                            highlightKey = highlightKey,
+                        )
+                    }
                 }
             }
         }

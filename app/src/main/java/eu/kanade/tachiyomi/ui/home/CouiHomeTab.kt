@@ -45,6 +45,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -147,7 +148,11 @@ fun CouiHomeTab() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(HomeBackground),
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(HomeBackground, Color(0xFF16121F), HomeBackground),
+                ),
+            ),
     ) {
         LazyColumn(modifier = Modifier.fillMaxSize()) {
             item {
@@ -184,6 +189,9 @@ fun CouiHomeTab() {
                         title = "热门",
                         items = items.take(20),
                         onOpenManga = openManga,
+                        onMore = {
+                            resultEventBus.sendResult<TabEvent>(TabEvent.Browse(toExtensions = false))
+                        },
                     )
                 }
                 if (items.size > 8) {
@@ -192,6 +200,11 @@ fun CouiHomeTab() {
                             title = "为你推荐",
                             items = items.drop(8).take(20),
                             onOpenManga = openManga,
+                            onMore = {
+                                resultEventBus.sendResult<TabEvent>(
+                                    TabEvent.Browse(toExtensions = false),
+                                )
+                            },
                         )
                     }
                 }
@@ -230,10 +243,12 @@ private fun HeroCarousel(
         }
     }
 
+    val heroHeight = (LocalConfiguration.current.screenHeightDp * 0.72f)
+        .coerceIn(560f, 760f).dp
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(620.dp),
+            .height(heroHeight),
     ) {
         Box(
             modifier = Modifier
@@ -276,13 +291,14 @@ private fun HeroCarousel(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = 18.dp),
+                    .padding(bottom = 22.dp),
             ) {
                 items.indices.forEach { index ->
                     val selected = index == pagerState.currentPage
                     Box(
                         modifier = Modifier
-                            .size(if (selected) 7.dp else 5.dp)
+                            .width(if (selected) 18.dp else 7.dp)
+                            .height(7.dp)
                             .clip(CircleShape)
                             .background(
                                 if (selected) Color.White else Color.White.copy(alpha = 0.4f),
@@ -331,14 +347,14 @@ private fun HeroPage(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .padding(horizontal = 28.dp)
-                .padding(bottom = 44.dp),
+                .padding(horizontal = 32.dp)
+                .padding(bottom = 52.dp),
         ) {
             Text(
                 text = manga.title,
                 color = Color.White,
-                fontSize = 28.sp,
-                lineHeight = 34.sp,
+                fontSize = 32.sp,
+                lineHeight = 38.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
@@ -356,7 +372,7 @@ private fun HeroPage(
                 Text(
                     text = meta.joinToString("  ·  "),
                     color = Color.White.copy(alpha = 0.85f),
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -368,9 +384,9 @@ private fun HeroPage(
                     text = description,
                     color = Color.White.copy(alpha = 0.75f),
                     fontSize = 13.sp,
-                    lineHeight = 18.sp,
+                    lineHeight = 19.sp,
                     textAlign = TextAlign.Center,
-                    maxLines = 3,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -444,7 +460,7 @@ private fun HeroTopBar(
         modifier = modifier
             .fillMaxWidth()
             .statusBarsPadding()
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = 18.dp, vertical = 12.dp),
     ) {
         Box {
             Row(
@@ -453,7 +469,7 @@ private fun HeroTopBar(
                     .glassSurface(backdrop)
                     .clip(CircleShape)
                     .clickable { menuExpanded = true }
-                    .padding(horizontal = 14.dp, vertical = 9.dp),
+                    .padding(horizontal = 16.dp, vertical = 11.dp),
             ) {
                 Box(
                     modifier = Modifier
@@ -465,8 +481,8 @@ private fun HeroTopBar(
                 Text(
                     text = capsuleLabel,
                     color = Color.White,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -518,10 +534,10 @@ private fun HeroTopBar(
                 imageVector = CouiIcons.Outlined.Search,
                 contentDescription = "搜索",
                 tint = Color.White,
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(22.dp),
             )
         }
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(12.dp))
         GlassIconButton(
             backdrop = backdrop,
             onClick = onInstallExtensions,
@@ -530,7 +546,7 @@ private fun HeroTopBar(
                 imageVector = CouiIcons.Outlined.More,
                 contentDescription = "扩展图源",
                 tint = Color.White,
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(22.dp),
             )
         }
     }
@@ -545,7 +561,7 @@ private fun GlassIconButton(
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .size(40.dp)
+            .size(44.dp)
             .glassSurface(backdrop)
             .clip(CircleShape)
             .clickable(onClick = onClick),
@@ -570,16 +586,30 @@ private fun HotRow(
     title: String,
     items: List<Manga>,
     onOpenManga: (Manga) -> Unit,
+    onMore: () -> Unit,
 ) {
-    Column(modifier = Modifier.padding(top = 20.dp)) {
-        Text(
-            text = title,
-            color = Color.White,
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = 20.dp),
-        )
-        Spacer(modifier = Modifier.height(12.dp))
+    Column(modifier = Modifier.padding(top = 24.dp)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp),
+        ) {
+            Text(
+                text = title,
+                color = Color.White,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            Spacer(modifier = Modifier.weight(1f))
+            Text(
+                text = "更多 >",
+                color = Color.White.copy(alpha = 0.6f),
+                fontSize = 13.sp,
+                modifier = Modifier.clickable(onClick = onMore),
+            )
+        }
+        Spacer(modifier = Modifier.height(14.dp))
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(horizontal = 20.dp),
@@ -587,7 +617,7 @@ private fun HotRow(
             items(items, key = { it.id }) { manga ->
                 Column(
                     modifier = Modifier
-                        .width(112.dp)
+                        .width(128.dp)
                         .clickable { onOpenManga(manga) },
                 ) {
                     AsyncImage(
@@ -597,10 +627,10 @@ private fun HotRow(
                         modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(2f / 3f)
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(16.dp))
                             .background(Color.White.copy(alpha = 0.08f)),
                     )
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = manga.title,
                         color = Color.White.copy(alpha = 0.9f),

@@ -12,11 +12,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -62,6 +62,7 @@ import mihon.icons.materialsymbols.rounded.Settings
 import tachiyomi.domain.source.model.legacyLang
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.ScrollbarLazyColumn
+import tachiyomi.presentation.core.components.iosGroupedItem
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
@@ -334,6 +335,7 @@ private fun DetailsHeader(
             OutlinedButton(
                 modifier = Modifier.weight(1f),
                 onClick = onClickUninstall,
+                shape = CircleShape,
             ) {
                 Text(stringResource(MR.strings.ext_uninstall))
             }
@@ -342,6 +344,7 @@ private fun DetailsHeader(
                 Button(
                     modifier = Modifier.weight(1f),
                     onClick = onClickAppInfo,
+                    shape = CircleShape,
                 ) {
                     Text(stringResource(MR.strings.ext_app_info))
                 }
@@ -349,7 +352,9 @@ private fun DetailsHeader(
         }
 
         TextPreferenceWidget(
-            modifier = Modifier.padding(horizontal = MaterialTheme.padding.small),
+            modifier = Modifier
+                .padding(top = MaterialTheme.padding.medium)
+                .iosGroupedItem(isFirst = true, isLast = true),
             title = stringResource(MR.strings.pref_incognito_mode),
             subtitle = stringResource(MR.strings.pref_incognito_mode_extension_summary),
             icon = MaterialSymbols.Rounded.Eyeglasses2,
@@ -366,7 +371,6 @@ private fun DetailsHeader(
             },
         )
 
-        HorizontalDivider()
     }
 }
 

@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBarDefaults
@@ -40,6 +41,7 @@ import mihon.icons.materialsymbols.rounded.CollectionsBookmark
 import mihon.icons.materialsymbols.rounded.Download
 import mihon.icons.materialsymbols.rounded.Explore
 import mihon.icons.materialsymbols.rounded.Info
+import mihon.icons.materialsymbols.rounded.KeyboardArrowRight
 import mihon.icons.materialsymbols.rounded.Palette
 import mihon.icons.materialsymbols.rounded.Search
 import mihon.icons.materialsymbols.rounded.Security
@@ -47,6 +49,7 @@ import mihon.icons.materialsymbols.rounded.Storage
 import mihon.icons.materialsymbols.rounded.Sync
 import mihon.presentation.core.util.isTabletUi
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.iosGroupedItem
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -81,6 +84,7 @@ data object SettingsMainScreen : NavKey {
             topBar = { scrollBehavior ->
                 AppBar(
                     title = stringResource(MR.strings.label_settings),
+                    largeTitle = true,
                     navigateUp = {
                         navigator.popTo { it == SettingsMainScreen }
                         navigator.pop()
@@ -128,7 +132,10 @@ data object SettingsMainScreen : NavKey {
                         key = { _, item -> item.hashCode() },
                     ) { index, item ->
                         val selected = indexSelected == index
-                        var modifier: Modifier = Modifier
+                        var modifier: Modifier = Modifier.iosGroupedItem(
+                            isFirst = index == 0,
+                            isLast = index == items.lastIndex,
+                        )
                         var contentColor = LocalContentColor.current
                         if (twoPane) {
                             modifier = Modifier
@@ -151,6 +158,17 @@ data object SettingsMainScreen : NavKey {
                                 title = stringResource(item.titleRes),
                                 subtitle = item.formatSubtitle(),
                                 icon = item.icon,
+                                widget = if (twoPane) {
+                                    null
+                                } else {
+                                    {
+                                        Icon(
+                                            imageVector = MaterialSymbols.Rounded.KeyboardArrowRight,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                },
                                 onPreferenceClick = { navigator.navigate(item.screen, twoPane) },
                             )
                         }

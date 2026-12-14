@@ -11,6 +11,8 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - `Other` - for technical stuff.
 
 ## [Unreleased]
+### Changed
+- Redo the interface in a dark iOS style: larger floating glass bottom bar with spaced items, a taller home hero carousel, and matching library, browse, detail, reader and settings screens
 ### Added
 - Add a COUI home tab with a full-bleed popular carousel, glass source switcher, hot rows and a floating glass bottom bar; the app is now named 漫画 and requires Android 12 or newer
 - Add experimental high quality reader renderer (Settings → Advanced → Use high quality renderer) with better image scaling, page transition animations, dual page view and display cutout handling ([@wwww-wwww](https://github.com/wwww-wwww)) ([#3388](https://github.com/mihonapp/mihon/pull/3388))

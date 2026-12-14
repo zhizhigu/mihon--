@@ -1,19 +1,33 @@
 package eu.kanade.tachiyomi.ui.home
 
-import android.os.Build
 import androidx.compose.animation.graphics.res.animatedVectorResource
 import androidx.compose.animation.graphics.res.rememberAnimatedVectorPainter
 import androidx.compose.animation.graphics.vector.AnimatedImageVector
 import androidx.compose.animation.togetherWith
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar as MaterialNavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItem
@@ -30,23 +44,30 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.fastForEach
 import androidx.navigation3.runtime.NavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.result.LocalResultEventBus
 import androidx.navigation3.runtime.result.ResultEffect
+import com.itos.coui.backdrop.couiBackdrop
+import com.itos.coui.backdrop.rememberCouiBackdrop
+import com.itos.coui.effect.couiGlassPanel
 import com.itos.coui.icons.CouiIcons
-import com.itos.coui.layout.Scaffold as CouiScaffold
-import com.itos.coui.navigation.CouiNavigationItem
-import com.itos.coui.navigation.NavigationBar as CouiNavigationBar
+import com.itos.coui.shape.CouiShape
 import eu.kanade.presentation.util.rememberAnimatedVectorPainter
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.browse.BrowseShowExtensionsEvent
@@ -209,49 +230,37 @@ fun HomeScreen() {
             TabContent(tabNavigator)
         }
     } else {
-        // Phone: COUI floating glass navigation bar over full-bleed content.
-        CouiScaffold(
-            containerColor = MaterialTheme.colorScheme.background,
-            bottomBar = {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                    CouiNavigationBar(
-                        items = TABS.map { tab -> tab.couiNavigationItem() },
-                        selectedIndex = TABS.indexOfFirst { it == tabNavigator.current }.coerceAtLeast(0),
-                        visible = bottomNavVisible,
-                        onSelection = { index -> selectTab(TABS[index]) },
-                    )
-                } else if (bottomNavVisible) {
-                    MaterialNavigationBar {
-                        TABS.forEach { tab ->
-                            val options = tab.options(tabNavigator.current == tab)
-                            NavigationBarItem(
-                                selected = tabNavigator.current == tab,
-                                onClick = { selectTab(tab) },
-                                icon = {
-                                    Icon(
-                                        painter = options.icon,
-                                        contentDescription = options.title,
-                                    )
-                                },
-                                label = { Text(text = options.title) },
-                            )
-                        }
-                    }
-                }
-            },
-        ) { padding ->
+        // Phone: large floating glass tab bar (iOS-style) over full-bleed content.
+        val backdrop = rememberCouiBackdrop()
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background),
+        ) {
             val isHome = tabNavigator.current == TopLevelRoute.Home
             Box(
                 modifier = Modifier
                     .fillMaxSize()
+                    .couiBackdrop(backdrop)
                     // Home scrolls under the floating bar; other tabs keep clear of it.
-                    .padding(bottom = if (isHome) 0.dp else padding.calculateBottomPadding()),
+                    .padding(bottom = if (isHome) 0.dp else 112.dp),
             ) {
                 TabContent(tabNavigator)
             }
+            AnimatedVisibility(
+                visible = bottomNavVisible,
+                enter = fadeIn() + scaleIn(initialScale = 0.92f),
+                exit = fadeOut() + scaleOut(targetScale = 0.92f),
+                modifier = Modifier.align(Alignment.BottomCenter),
+            ) {
+                IosGlassBottomBar(
+                    backdrop = backdrop,
+                    current = tabNavigator.current,
+                    onSelect = selectTab,
+                )
+            }
         }
     }
-
     ResultEffect<TabEvent> {
         val route = when (it) {
             is TabEvent.Library -> {
@@ -322,40 +331,116 @@ private fun TabContent(tabNavigator: Navigator) {
     )
 }
 
+private data class BottomTabItem(
+    val title: String,
+    val icon: ImageVector,
+    val selectedIcon: ImageVector,
+)
+
 @Composable
-private fun TopLevelRoute.couiNavigationItem(): CouiNavigationItem {
+private fun TopLevelRoute.bottomTabItem(): BottomTabItem {
     val title = options(isSelected = false).title
     return when (this) {
-        TopLevelRoute.Home -> CouiNavigationItem(
-            title = title,
-            icon = CouiIcons.Outlined.Album,
-            selectedIcon = CouiIcons.Filled.Album,
-        )
-        TopLevelRoute.Library -> CouiNavigationItem(
-            title = title,
-            icon = CouiIcons.Filled.BookOpen,
-            selectedIcon = CouiIcons.Filled.BookOpen,
-        )
-        TopLevelRoute.Updates -> CouiNavigationItem(
-            title = title,
-            icon = CouiIcons.Filled.Bell,
-            selectedIcon = CouiIcons.Filled.Bell,
-        )
-        TopLevelRoute.History -> CouiNavigationItem(
-            title = title,
-            icon = CouiIcons.Outlined.Favorite,
-            selectedIcon = CouiIcons.Filled.Favorite,
-        )
-        TopLevelRoute.Browse -> CouiNavigationItem(
-            title = title,
-            icon = CouiIcons.Outlined.Search,
-            selectedIcon = CouiIcons.Filled.Grid,
-        )
-        TopLevelRoute.More -> CouiNavigationItem(
-            title = title,
-            icon = CouiIcons.Outlined.More,
-            selectedIcon = CouiIcons.Filled.More,
-        )
+        TopLevelRoute.Home -> BottomTabItem(title, CouiIcons.Outlined.Album, CouiIcons.Filled.Album)
+        TopLevelRoute.Library -> BottomTabItem(title, CouiIcons.Filled.BookOpen, CouiIcons.Filled.BookOpen)
+        TopLevelRoute.Updates -> BottomTabItem(title, CouiIcons.Filled.Bell, CouiIcons.Filled.Bell)
+        TopLevelRoute.History -> BottomTabItem(title, CouiIcons.Outlined.Favorite, CouiIcons.Filled.Favorite)
+        TopLevelRoute.Browse -> BottomTabItem(title, CouiIcons.Outlined.Search, CouiIcons.Filled.Grid)
+        TopLevelRoute.More -> BottomTabItem(title, CouiIcons.Outlined.More, CouiIcons.Filled.More)
+    }
+}
+
+/**
+ * Floating glass tab bar sized like the iOS reference: 76dp tall, 16dp side
+ * margins, six equal-width items with real gaps between them, 26dp icons,
+ * 11sp labels and a glass capsule behind the selected item. Real COUI
+ * backdrop blur on API 34+, translucent fill below it.
+ */
+@Composable
+private fun IosGlassBottomBar(
+    backdrop: com.itos.coui.backdrop.CouiBackdrop,
+    current: TopLevelRoute?,
+    onSelect: (TopLevelRoute) -> Unit,
+) {
+    val barShape = RoundedCornerShape(38.dp)
+    val glassModifier = if (android.os.Build.VERSION.SDK_INT >= 34) {
+        Modifier.couiGlassPanel(backdrop = backdrop, dark = true, shape = CouiShape(38.dp))
+    } else {
+        Modifier
+            .background(Color(0xD91C1C24), barShape)
+            .border(1.dp, Color.White.copy(alpha = 0.18f), barShape)
+    }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier
+            .navigationBarsPadding()
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 14.dp)
+            .fillMaxWidth()
+            .height(76.dp)
+            .then(glassModifier)
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+    ) {
+        TABS.forEach { tab ->
+            val selected = current == tab
+            val item = tab.bottomTabItem()
+            val itemShape = RoundedCornerShape(28.dp)
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .clip(itemShape)
+                    .background(
+                        if (selected) Color.White.copy(alpha = 0.18f) else Color.Transparent,
+                        itemShape,
+                    )
+                    .border(
+                        width = 1.dp,
+                        color = if (selected) {
+                            Color.White.copy(alpha = 0.28f)
+                        } else {
+                            Color.Transparent
+                        },
+                        shape = itemShape,
+                    )
+                    .clickable { onSelect(tab) },
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(vertical = 6.dp),
+                ) {
+                    Icon(
+                        imageVector = if (selected) item.selectedIcon else item.icon,
+                        contentDescription = item.title,
+                        tint = if (selected) Color.White else Color.White.copy(alpha = 0.55f),
+                        modifier = Modifier.size(26.dp),
+                    )
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Text(
+                        text = item.title,
+                        color = if (selected) Color.White else Color.White.copy(alpha = 0.55f),
+                        fontSize = 11.sp,
+                        lineHeight = 13.sp,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                tabBadge(tab)?.let { badge ->
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(top = 4.dp, end = 6.dp),
+                    ) {
+                        badge()
+                    }
+                }
+            }
+        }
     }
 }
 

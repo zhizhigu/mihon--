@@ -2,12 +2,12 @@ package eu.kanade.presentation.reader.appbars
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.dp
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderOrientation
 import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
 import mihon.icons.custommaterialsymbols.CustomMaterialSymbols
@@ -31,36 +31,33 @@ fun ReaderBottomBar(
 ) {
     Row(
         modifier = modifier
-            .pointerInput(Unit) {},
+            .pointerInput(Unit) {}
+            .padding(vertical = 6.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(onClick = onClickReadingMode) {
-            Icon(
-                imageVector = readingMode.icon,
-                contentDescription = stringResource(MR.strings.viewer),
-            )
-        }
+        ReaderGlassIconButton(
+            icon = readingMode.icon,
+            contentDescription = stringResource(MR.strings.viewer),
+            onClick = onClickReadingMode,
+        )
 
-        IconButton(onClick = onClickOrientation) {
-            Icon(
-                imageVector = orientation.icon,
-                contentDescription = stringResource(MR.strings.rotation_type),
-            )
-        }
+        ReaderGlassIconButton(
+            icon = orientation.icon,
+            contentDescription = stringResource(MR.strings.rotation_type),
+            onClick = onClickOrientation,
+        )
 
-        IconButton(onClick = onClickCropBorder) {
-            Icon(
-                imageVector = if (cropEnabled) MaterialSymbols.Rounded.Crop else CustomMaterialSymbols.Rounded.CropOff,
-                contentDescription = stringResource(MR.strings.pref_crop_borders),
-            )
-        }
+        ReaderGlassIconButton(
+            icon = if (cropEnabled) MaterialSymbols.Rounded.Crop else CustomMaterialSymbols.Rounded.CropOff,
+            contentDescription = stringResource(MR.strings.pref_crop_borders),
+            onClick = onClickCropBorder,
+        )
 
-        IconButton(onClick = onClickSettings) {
-            Icon(
-                imageVector = MaterialSymbols.Rounded.Settings,
-                contentDescription = stringResource(MR.strings.action_settings),
-            )
-        }
+        ReaderGlassIconButton(
+            icon = MaterialSymbols.Rounded.Settings,
+            contentDescription = stringResource(MR.strings.action_settings),
+            onClick = onClickSettings,
+        )
     }
 }
